@@ -1,146 +1,203 @@
-# Mike X Assistant
+<h2 align="center">
+    ────「 ᴍɪᴋᴇ x ᴀꜱꜱɪꜱᴛᴀɴᴛ 」────
+</h2>
 
-A Telegram group **music + assistant bot**, written from scratch by **Lula Coder**.
+<p align="center">
+  <img src="https://i.ibb.co/svqrnF5g/9dc0f67f-c849-45ba-b662-9bf97adec5ef.jpg" width="100%" alt="Mike X Assistant">
+</p>
 
-- Streams music into group voice chats through an assistant (userbot) account
-  using the modern pytgcalls / ntgcalls stack.
-- Music source is selectable with `MUSIC_SOURCE` (see below). The default is
-  **YouTube** via yt-dlp: search and stream-URL extraction only — the direct
-  audio URL is handed to the voice-chat layer and **nothing is downloaded**.
-  All bot code is our own (the `mike/` package); there is no YukkiMusic code.
-- AI image generation (`/img <prompt>`) with a free no-key fallback.
-- Full group toolkit: music queue, moderation, auth/blacklist, tag runs,
-  welcome screens, join-request tools, fun and utility commands.
-- House style: Gearscript small-caps text everywhere, rotating signature
-  photos, coloured buttons (primary/success/danger with graceful fallback).
+<p align="center"><b>ᴛᴇʟᴇɢʀᴀᴍ ᴍᴜꜱɪᴄ ʙᴏᴛ ꜰᴏʀ ɢʀᴏᴜᴘꜱ · ᴠᴏɪᴄᴇ-ᴄʜᴀᴛ ᴘʟᴀʏʙᴀᴄᴋ · ᴀᴅᴍɪɴ ᴛᴏᴏʟꜱ · ꜰᴜɴ · ᴘɪᴄᴛᴜʀᴇꜱ</b></p>
 
-## Requirements
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Kurigram-Pyrogram%20fork-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Kurigram">
+  <img src="https://img.shields.io/badge/MongoDB-Motor-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB">
+  <img src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Commands-125-38BDF8?style=flat-square" alt="125 commands">
+</p>
 
-- Linux x86_64 (built and pinned for **Fedora 44**)
-- **Python 3.12** (every pin in `requirements.txt` ships cp312 manylinux wheels)
-- `ffmpeg` (system package, needed for voice-chat streaming)
-- MongoDB (optional — without `MONGO_URI` the bot runs on in-memory storage)
-- A Telegram bot token, API_ID/API_HASH, and an assistant string session
+> One bot for voice-chat music, group admin tools, filters, fun and pictures.
+> No coding knowledge needed. Follow the steps, one by one.
 
-## Setup (Fedora)
+---
 
-```bash
-bash setup.sh            # dnf installs ffmpeg + python3.12, makes .venv, installs deps
-cp .env.example .env     # fill in your values
-source .venv/bin/activate
-python run.py
-```
+<h3 align="center">「 ꜰᴇᴀᴛᴜʀᴇꜱ 」</h3>
 
-Manual setup (any Linux with Python 3.12):
+- **ᴍᴜꜱɪᴄ:** songs play in the voice chat from YouTube, with JioSaavn as fallback. Karaoke and cover versions are refused, so the song you asked for is the song that plays.
+- **ǫᴜᴇᴜᴇ:** playlists, a queue, and a picker list when two different songs share one name.
+- **ᴀꜱꜱɪꜱᴛᴀɴᴛ ᴀᴄᴄᴏᴜɴᴛ:** joins a group by itself through an invite link when a song is played.
+- **ɢʀᴏᴜᴘ ᴛᴏᴏʟꜱ:** admin tools, filters, welcome messages, a tag-all family and the attack game.
+- **ᴍᴇᴅɪᴀ:** `/img` makes pictures and `/tts` speaks your text as a voice message.
+- **ꜱᴇꜱꜱɪᴏɴ:** set from the bot's own DM with `/setstring` and stored in the database.
+- **ᴀʟᴇʀᴛꜱ:** bot errors and YouTube-cookie expiry alerts go straight to the owner's DM.
 
-```bash
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python run.py
-```
+<p align="center">
+  <img src="https://storage0.gifvibe.com/lpJFPnqOmtgB3GsBCs.gif" width="60%" alt="Music time">
+</p>
 
-## Configuration (.env)
+---
 
-| Key | Meaning |
+<h3 align="center">「 ᴛᴇᴄʜɴᴏʟᴏɢʏ 」</h3>
+
+| Part | Technology |
 |---|---|
-| `BOT_TOKEN` | BotFather token for the bot account |
-| `API_ID` / `API_HASH` | Telegram app credentials (my.telegram.org) |
-| `STRING_SESSION` | Assistant (userbot) session string — joins voice chats and streams |
-| `MONGO_URI` | MongoDB connection string (empty = in-memory fallback) |
-| `OWNER_ID` | Owner user id (default 8747031526) |
-| `SUDO_IDS` | Extra sudo ids, comma separated |
-| `LOG_GROUP_ID` | Optional log chat id |
-| `FORCE_JOIN_CHANNEL` | Channel users must join first (default `Anime_Shit_main`) |
-| `MUSIC_SOURCE` | `youtube` (default), `saavn`, or `api` — primary music source |
-| `MUSIC_API_BASE` / `MUSIC_API_KEY` | Your music API for `MUSIC_SOURCE=api` (see contract below) |
-| `IMAGE_API_BASE` / `IMAGE_API_KEY` | Your image API (empty = Pollinations fallback) |
+| Language | Python 3.12 |
+| Bot and assistant | Kurigram (Pyrogram fork) |
+| Voice chat | PyTgCalls + NTgCalls |
+| Database | MongoDB (Motor) |
+| YouTube | yt-dlp + yt-dlp-ejs, with the Deno runtime |
+| Fallback music | JioSaavn API, Jamendo API |
+| Voice messages | ElevenLabs |
+| Media work | FFmpeg |
+| Packaging | Docker |
 
-Add the bot to a group and **make it an admin** — it needs admin permission
-to work. The assistant account must also be in the group for streaming.
+---
 
-## Music sources
+<h3 align="center">「 ᴄᴏᴍᴍᴀɴᴅꜱ 」</h3>
 
-`MUSIC_SOURCE` picks the primary source:
+<p align="center"><b>125 commands in total</b></p>
 
-- `youtube` (default) — YouTube via yt-dlp's Python API. `/play <name>`
-  searches YouTube (`ytsearch`), `/play <youtube link>` plays that video.
-  Playback extracts the best audio-only format URL with
-  `extract_info(download=False)` and streams it — **no file is downloaded**.
-  If YouTube extraction fails for a track (bot-check, region lock, network),
-  that track automatically falls back to the JioSaavn adapter and the
-  fallback is logged, so `/play` keeps working.
-- `saavn` — the built-in JioSaavn unofficial-API adapter
-  (`https://saavn.sumit.co`), no key needed.
-- `api` — your own HTTP API at `MUSIC_API_BASE`, using this contract:
+<details>
+<summary><b>ᴏᴘᴇɴ ᴛʜᴇ ꜰᴜʟʟ ʟɪꜱᴛ</b></summary>
+<br>
 
-```
-GET {BASE}/search?q=<query>
-  -> {"results": [{"id": "...", "title": "...", "artist": "...",
-                    "duration": 213, "thumbnail": "https://..."}]}
+| Category | Commands |
+|---|---|
+| **Basics** | `/start`, `/help`, `/all_cmds`, `/bug` |
+| **Music** | `/play`, `/vplay`, `/pause`, `/resume`, `/skip`, `/stop`, `/end`, `/queue`, `/player`, `/shuffle`, `/loop`, `/seek`, `/seekback`, `/speed`, `/playmode`, `/channelplay`, `/activevc` |
+| **Admin** | `/ban`, `/unban`, `/kick`, `/mute`, `/unmute`, `/promote`, `/demote`, `/del`, `/purge`, `/zombies`, `/adminlist`, `/owner`, `/report`, `/welcome`, `/setwelcome` |
+| **Filters** | `/filter`, `/filters`, `/delfilter`, `/clearfilters`, `/stopall` |
+| **Tag family** | `/rtag`, `/rtag_emoji`, `/rstop`, `/gntag`, `/gmtag`, `/gmstop`, `/utag`, `/stopmention`, `/admintag`, `/vctag`, `/greet_tag`, `/greet_tag_stop`, and the matching `*_assistant` versions |
+| **Fun** | `/attack`, `/stopattack`, `/slap`, `/punch`, `/hug`, `/kiss`, `/dance`, `/couples`, `/ship`, `/roll`, `/toss`, `/decide`, `/insult`, `/shout`, `/weebify`, `/tiny`, `/shrug`, `/react`, `/runs`, `/yes`, `/no` |
+| **Useful** | `/id`, `/info`, `/lang`, `/ping`, `/alive`, `/tr`, `/tts`, `/img`, `/imagine`, `/generate`, `/afk`, `/afkdel`, `/q`, `/st`, `/stickerid`, `/sg` |
+| **Owner** | `/auth`, `/unauth`, `/blacklist`, `/unblacklist`, `/reload`, `/autoapprove`, `/accept_all`, `/reject_all`, `/protect`, `/unprotect`, `/delstring`, `/setstring`, `/stringstatus`, `/stats`, `/stats_group`, `/stats_user`, `/sudolist`, `/ac`, `/broadcast`, `/eval`, `/logs`, `/logger`, `/restart`, `/addsudo`, `/rmsudo`, `/requestlog` |
 
-GET {BASE}/stream?id=<track_id>
-  -> {"url": "https://.../song.mp3"}        # direct audio URL
-```
+</details>
 
-If `MUSIC_API_KEY` is set it is sent as `Authorization: Bearer <key>`.
+---
 
-## Image API contract
+<h3 align="center">「 ꜱᴇᴛᴜᴘ 」</h3>
 
-```
-POST {BASE}/generate   {"prompt": "..."}
-  -> {"url": "https://.../image.jpg"}   (or a raw image response)
-```
+**Requirements:** a bot token from @BotFather, the API ID and hash from my.telegram.org, one extra Telegram account to act as the assistant, and Python 3.12 with FFmpeg.
 
-With `IMAGE_API_BASE` empty, `/img` uses the free Pollinations service
-(`https://image.pollinations.ai/prompt/<prompt>`) — no key needed.
-
-## Commands
-
-Music: `/play /vplay /pause /resume /skip /stop /end /queue /player /shuffle
-/loop /seek /seekback /speed /playmode /channelplay`
-
-Admin: `/ban /unban /kick /mute /unmute /promote /demote /del /purge /zombies
-/adminlist /owner /report /reload /auth /unauth /blacklist /unblacklist`
-
-Tags: `/rtag /rtag_emoji /gntag /gmtag /utag /admintag /vctag /greet_tag`
-plus assistant variants and stop commands (`/rstop /gmstop /stopmention ...`)
-
-Welcome: `/welcome on|off`, `/setwelcome <text>` (placeholders
-`{mention} {name} {group}`)
-
-Utility: `/id /info /lang /ping /alive /stats /afk /afkdel /tr /tts /q /st
-/stickerid /tiny /sg`
-
-Fun: `/runs /roll /toss /insult /yes /no /shrug /decide /react /shout
-/weebify /slap /hug /kiss /dance /couples /ship`
-
-Image: `/img <prompt>` `/imagine <prompt>` `/generate <prompt>`, and reply to
-a photo with `/sticker` to convert it.
-
-Sudo: `/sudolist /addsudo /rmsudo /broadcast /eval /logs /logger /restart
-/activevc /ac /autoapprove /accept_all /reject_all /requestlog`
-
-## Project layout
-
-```
-run.py                  entry point
-mike/
-  app.py                client assembly + startup
-  config.py             .env based configuration
-  font.py               Gearscript small-caps helper (fx)
-  keyboards.py          coloured buttons with style fallback
-  photos.py             rotating signature photos
-  db.py                 MongoDB (motor) + in-memory fallback
-  music_api.py          music sources: YouTube (yt-dlp) + JioSaavn + custom API
-  image_api.py          pluggable image API client + Pollinations fallback
-  queue_manager.py      per-chat playback queues
-  call.py               voice-chat streaming (pytgcalls on the assistant)
-  helpers.py            force-join, permissions, target parsing
-  commands.py           command registry
-  handlers/             start, welcome, music, admin, tags, utility,
-                        fun, image, sudo
-assets/photos/          rotating signature photo pool
+```bash
+git clone https://github.com/lula-coder02/mike-x-assistant.git
+cd mike-x-assistant
+pip install -r requirements.txt
+cp .env.example .env   # fill in your values first
+python run.py
 ```
 
-© Lula Coder. All rights reserved.
+1. On Fedora, `bash setup.sh` installs everything for you.
+2. Fill in `.env` before starting (see the config table below).
+3. Open the bot's DM, send `/setstring` and follow the steps: number, code, password. The session saves in the database and the bot restarts itself.
+4. Add the bot to your group as admin, start a voice chat and `/play` a song.
+
+---
+
+<h3 align="center">「 ᴅᴇᴘʟᴏʏᴍᴇɴᴛ 」</h3>
+
+The same code runs on all platforms below. Pick one, and run the bot in **only one place at a time**: two copies together kill the assistant session.
+
+<details>
+<summary><b>ʀᴀɪʟᴡᴀʏ</b></summary>
+<br>
+
+1. Push the code to GitHub. Open [railway.app](https://railway.app), create a new project and deploy from your GitHub repo.
+2. Open the service's variables and add every value from the config table below.
+3. In settings, set the start command to `bash start.sh`. The Dockerfile builds everything else itself.
+4. Deploy. When the log shows the bot's name, it is live.
+
+</details>
+
+<details>
+<summary><b>ʀᴇɴᴅᴇʀ</b></summary>
+<br>
+
+1. Push the code to GitHub. Open [render.com](https://render.com), create a new web service and pick this repo. The `render.yaml` file is read on its own.
+2. Add every value from the config table as environment variables.
+3. Create the service. It builds and starts by itself.
+4. Free services sleep when idle; a paid instance stays awake all day.
+
+</details>
+
+<details>
+<summary><b>ʜᴇʀᴏᴋᴜ</b></summary>
+<br>
+
+```bash
+heroku create
+heroku buildpacks:add heroku/python
+heroku buildpacks:add https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest
+heroku config:set BOT_TOKEN=...   # repeat for the rest of the config table
+git push heroku main
+```
+
+The `Procfile` starts the bot.
+
+</details>
+
+<details>
+<summary><b>ᴠᴘꜱ</b></summary>
+<br>
+
+1. Install Python 3.12, FFmpeg and Deno on the server, and keep a MongoDB link ready (Atlas works).
+2. Clone this repo, make a venv and run `pip install -r requirements.txt`.
+3. Fill in `.env` from the config table.
+4. For auto-start, copy `mike.service` to `/etc/systemd/system/`, fix the paths inside it, then run `systemctl enable --now mike`.
+5. The Docker way also works: `docker compose up -d --build`
+
+</details>
+
+<details>
+<summary><b>ʏᴏᴜʀ ᴏᴡɴ ᴄᴏᴍᴘᴜᴛᴇʀ</b></summary>
+<br>
+
+Follow the setup steps above and leave `python run.py` running. The bot stays online only while the computer is on.
+
+</details>
+
+---
+
+<h3 align="center">「 ᴄᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ 」</h3>
+
+<details>
+<summary><b>ᴏᴘᴇɴ ᴛʜᴇ ꜰᴜʟʟ ʟɪꜱᴛ</b></summary>
+<br>
+
+| Value | Meaning |
+|---|---|
+| `BOT_TOKEN` | The token @BotFather gave you |
+| `API_ID` / `API_HASH` | The two values from my.telegram.org |
+| `OWNER_ID` | Your own Telegram ID number |
+| `SUDO_IDS` | IDs of people who can use owner commands, separated by commas |
+| `MONGO_URI` | Database address. The assistant session and all settings live here. Keep it filled, or the bot forgets everything on restart |
+| `MONGO_DB` | Database name. The default is fine |
+| `STRING_SESSION` | Only for the manual way (`python session_genrate.py`). The `/setstring` way stores it in the database, and that one wins |
+| `MUSIC_SOURCE` | Where songs come from: `youtube` (default) or `saavn` |
+| `YT_COOKIES_FILE` | Optional. Path of a YouTube cookies file, needed only if YouTube starts asking you to sign in |
+| `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` | For `/tts`. Leave empty and `/tts` stays off |
+| `JAMENDO_CLIENT_ID` | Optional. A third music source, used only when a song is found nowhere else |
+| `IMAGE_API_BASE` / `IMAGE_API_KEY` | Your picture service. Leave empty and a free service is used |
+
+> **Keep it private:** never share or commit `.env`, `STRING_SESSION` or `MONGO_URI`. Anyone with them controls the bot and the assistant account.
+
+</details>
+
+---
+
+<h3 align="center">「 ᴄᴏɴᴛᴀᴄᴛ 」</h3>
+
+<p align="center">
+Built and maintained by <b>Lula Coder</b>.<br>
+Need a website or a Telegram bot for your business, or have a question about this bot? Reach out:
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/mr_lulacoder"><b>ɪɴꜱᴛᴀɢʀᴀᴍ</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/lula-coder02"><b>ɢɪᴛʜᴜʙ</b></a> &nbsp;·&nbsp;
+  <a href="https://t.me/dr_nginx"><b>ᴛᴇʟᴇɢʀᴀᴍ</b></a> &nbsp;·&nbsp;
+  <a href="https://lulacoder.xyz"><b>ᴡᴇʙꜱɪᴛᴇ</b></a>
+</p>
+
+<p align="center"><sub>© Lula Coder. All rights reserved.</sub></p>
