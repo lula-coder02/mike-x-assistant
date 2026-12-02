@@ -1,0 +1,19 @@
+# Mike X Assistant — built by Lula Coder
+# Railway (Nixpacks) setup: ffmpeg is needed for voice-chat streaming
+# and deno is yt-dlp's JavaScript runtime for YouTube challenge solving.
+[phases.setup]
+nixPkgs = ["ffmpeg", "deno"]
+
+# wireproxy: userspace WireGuard client that exposes the Cloudflare
+# WARP tunnel as a local SOCKS5 proxy for yt-dlp (see start.sh).
+# The "..." keeps Nixpacks' own install commands (pip install);
+# the tarball is pinned by sha256 so the build runs only these
+# exact bytes.
+[phases.install]
+cmds = [
+  "...",
+  "curl -fsSL -o /tmp/wireproxy.tar.gz https://github.com/windtf/wireproxy/releases/download/v1.1.2/wireproxy_linux_amd64.tar.gz",
+  "echo 'b7dcff8f6e9d3410364e432aff24154eaa8db8206e0c6faac35d6c6ab06dac51  /tmp/wireproxy.tar.gz' | sha256sum -c -",
+  "tar --no-same-owner -xzf /tmp/wireproxy.tar.gz -C .",
+  "chmod +x wireproxy",
+]

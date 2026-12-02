@@ -1,0 +1,14 @@
+# Mike X Assistant — built by Lula Coder
+# Python 3.12 / Fedora Linux — all pins ship cp312 manylinux wheels.
+kurigram==2.2.27
+TgCrypto==1.2.5
+py-tgcalls==2.2.7
+ntgcalls==2.1.0
+motor==3.7.1
+pymongo==4.16.0
+httpx==0.28.1
+Pillow==11.3.0
+python-dotenv==1.2.1
+gTTS==2.5.4
+yt-dlp==2026.11.23
+yt-dlp-ejs==0.8.0

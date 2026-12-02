@@ -1,0 +1,15 @@
+[Unit]
+Description=Mike X Assistant (Telegram bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change these two paths to where the project and its venv live.
+WorkingDirectory=/home/alrin/mike-x-assistant
+ExecStart=/home/alrin/mike-x-assistant/.venv/bin/python run.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

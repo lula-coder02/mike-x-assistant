@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+bot_session.txt
+new_session.txt
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+.env
+*.session
+*.session-journal
+__pycache__/
+assistant_session.txt
+warp.log
+cookies.txt
+warp.conf
+warp-profile.txt

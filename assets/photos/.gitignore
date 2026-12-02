@@ -1,0 +1,16 @@
+# Secrets — NEVER push these
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+bot_session.txt
+new_session.txt
+
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log

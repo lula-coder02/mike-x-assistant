@@ -1,0 +1,12 @@
+services:
+  mike:
+    build: .
+    container_name: mike-x-assistant
+    env_file:
+      - .env
+    restart: unless-stopped
+    # Session files stay on the host so a container rebuild does not
+    # log the bot out. (BOT_SESSION_STRING in .env works too and
+    # makes these two mounts unnecessary.)
+    volumes:
+      - ./mike_x_assistant.session:/app/mike_x_assistant.session
