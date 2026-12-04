@@ -25,7 +25,7 @@ HELP_ONLY_COMMANDS = [
     # owner-only commands stay out of the public menu
     "protect", "unprotect",
     "delstring", "setstring", "stringstatus",
-    "stats", "stats_group", "stats_user",
+    "stats", "stats_group", "stats_user", "user_join",
     "sudolist", "ac", "activevc", "broadcast", "eval", "logs", "logger",
     "restart", "addsudo", "rmsudo", "requestlog",
     "accept_all", "reject_all",
@@ -47,6 +47,7 @@ DESCRIPTIONS = {
     "stats": "groups, admin groups and dm user counts (owner)",
     "stats_group": "list all groups with invite links (owner)",
     "stats_user": "list all dm users with profile links (owner)",
+    "user_join": "main channel subscribers + tracked joins list (owner)",
     "attack": "reply to a message and attack it with your set messages",
     "stopattack": "stop a running attack in this group",
     "protect": "owner: protect a user from attacks (reply or tag)",

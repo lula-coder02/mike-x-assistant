@@ -18,6 +18,7 @@ _mem: dict[str, dict] = {
     "playmode": {},
     "lang": {}, "chats": {}, "users": {}, "greet": {}, "couples": {},
     "dmusers": {}, "attack": {}, "filters": {}, "session": {},
+    "chanjoin": {},
 }
 
 
@@ -261,6 +262,31 @@ async def set_attack(user_id: int, settings: dict):
 
 async def del_attack(user_id: int):
     await kv_del("attack", user_id)
+
+
+# --- Main-channel join tracking ---------------------------------------------
+# Telegram never gives a bot a channel's historical subscriber list, so
+# joins are recorded as they happen (see handlers/userjoin.py). A user
+# who leaves is removed again, so the list always shows current members
+# among the joins the bot has seen.
+async def chan_join_add(user_id: int, name: str = "", username: str = ""):
+    import time
+
+    await kv_set("chanjoin", user_id,
+                 {"name": name, "username": username,
+                  "joined_at": int(time.time())})
+
+
+async def chan_join_remove(user_id: int):
+    await kv_del("chanjoin", user_id)
+
+
+async def chan_join_docs() -> list[dict]:
+    """Every tracked channel joiner as {_id, name, username, joined_at},
+    oldest join first."""
+    docs = await _all_docs("chanjoin")
+    docs.sort(key=lambda d: d.get("joined_at", 0))
+    return docs
 
 
 # --- Daily couples pair (one pair per chat per day) -------------------------

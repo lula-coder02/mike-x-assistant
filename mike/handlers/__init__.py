@@ -7,7 +7,8 @@ log = logging.getLogger("mike.handlers")
 
 def register_all(bot, assistant=None):
     from . import (admin, attack, dmnotice, filters, fun, image, music,
-                   session, start, stats, sudo, tags, utility, welcome)
+                   session, start, stats, sudo, tags, userjoin, utility,
+                   welcome)
 
     start.register(bot)
     welcome.register(bot)
@@ -17,6 +18,7 @@ def register_all(bot, assistant=None):
     tags.register(bot)
     utility.register(bot)
     stats.register(bot)
+    userjoin.register(bot)
     attack.register(bot)
     fun.register(bot)
     image.register(bot)
