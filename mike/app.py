@@ -12,6 +12,7 @@ from pyrogram.types import BotCommand
 
 from . import call, config, db, notify
 from .commands import DESCRIPTIONS, MENU_COMMANDS
+from .font import fx
 from .handlers import register_all
 
 logging.basicConfig(
@@ -170,6 +171,21 @@ async def main():
             config.ASSISTANT_ALIVE = True
         except Exception as e:
             log.warning("assistant could not start: %s", e)
+
+    # Owner DM on every (re)start. Until now a successful restart was
+    # silent for the owner: the DM notifier only sends errors and
+    # cookie alerts, and the log-group line below needs LOG_GROUP_ID
+    # set — so a restart looked like nothing happened (owner report,
+    # 2026-12-06). This always fires, and says whether the assistant
+    # came up too. Best-effort: a failed DM must not block startup.
+    try:
+        await bot.send_message(
+            config.OWNER_ID,
+            fx("mike x assistant start ho gaya hai.\n")
+            + fx("assistant: ")
+            + fx("online" if config.ASSISTANT_ALIVE else "offline"))
+    except Exception:
+        pass
 
     if config.LOG_GROUP_ID:
         try:
