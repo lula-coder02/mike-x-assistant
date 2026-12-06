@@ -358,6 +358,9 @@ def register(bot):
     async def _enqueue_or_play_run(message: Message, video: bool):
         if not await check_force_join(bot, message):
             return
+        # Anonymous admins / channel posts have no from_user; 0 keeps
+        # requested_by empty instead of crashing on from_user.id.
+        uid = message.from_user.id if message.from_user else 0
         query = args_of(message)
         force = query.startswith("-f ")
         if force:
@@ -372,7 +375,7 @@ def register(bot):
             track = Track(id=str(media.file_id),
                           title=(media.title or media.file_name or "audio"),
                           duration=int(media.duration or 0),
-                          requested_by=message.from_user.id, video=video)
+                          requested_by=uid, video=video)
             track.stream_url = ""  # telegram files need download; API only build
             await message.reply_text(fx("ʀᴇᴘʟʏ ᴘʟᴀʏ ɪs ꜰᴏʀ ᴀᴘɪ sᴇᴀʀᴄʜ ʀᴇsᴜʟᴛs "
                                         "ɪɴ ᴛʜɪs ʙᴜɪʟᴅ — ɢɪᴠᴇ ᴀ sᴏɴɢ ɴᴀᴍᴇ ᴡɪᴛʜ /play"))
@@ -394,7 +397,7 @@ def register(bot):
             pl_tracks = []
         if pl_tracks:
             for t in pl_tracks:
-                t.requested_by = message.from_user.id
+                t.requested_by = uid
                 t.video = video
             if st.playing and not force:
                 for t in pl_tracks:
@@ -451,15 +454,13 @@ def register(bot):
                 # (the "snowman" trap), so the bot asks instead of
                 # guessing. Clear cases never see this.
                 picks = exact[:5]
-                _pending_picks[chat_id] = (
-                    message.from_user.id, video, picks)
+                _pending_picks[chat_id] = (uid, video, picks)
                 await wait.edit_text(
                     fx("ɪs ɴᴀᴀᴍ ᴋᴇ ᴋᴀɪ ɢᴀᴀɴᴇ ʜᴀɪɴ — ᴀᴘɴᴀ ᴡᴀʟᴀ ᴄʜᴜɴᴏ:"),
-                    reply_markup=_pick_keyboard(
-                        chat_id, message.from_user.id, picks))
+                    reply_markup=_pick_keyboard(chat_id, uid, picks))
                 return
         await _play_chosen(bot, message, wait, results[0], video,
-                           force, message.from_user.id)
+                           force, uid)
 
     @bot.on_message(filters.command("play") & filters.group)
     async def _play(_, message: Message):

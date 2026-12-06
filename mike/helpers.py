@@ -32,7 +32,18 @@ async def is_admin(client, chat_id: int, user_id: int) -> bool:
 
 async def can_use_music(client, message: Message) -> bool:
     """Music admin gate: group admin, auth user, or sudo."""
-    chat_id, user_id = message.chat.id, message.from_user.id
+    chat_id = message.chat.id
+    user = message.from_user
+    if user is None:
+        # Anonymous admin or a post sent as a channel: there is no user
+        # to check, and reading from_user.id here crashed the player
+        # controls (live traceback, 2026-12-06). An anonymous group
+        # admin posts AS the group itself, so sender_chat == this chat
+        # means an admin sent it — allow. Anything else (a linked
+        # channel post) is denied quietly instead of crashing.
+        sender = message.sender_chat
+        return sender is not None and sender.id == chat_id
+    user_id = user.id
     if await is_admin(client, chat_id, user_id):
         return True
     return user_id in await db.auth_list(chat_id)
