@@ -158,7 +158,15 @@ async def change_stream(chat_id: int, url: str, video: bool = False,
 async def pause(chat_id: int) -> bool:
     if _call is None:
         return False
-    await _call.pause(chat_id)
+    try:
+        await _call.pause(chat_id)
+    except Exception as e:
+        # Assistant is not in the call (stale player card, call already
+        # ended): pytgcalls raises NotInCallError, which used to crash
+        # the button/command handler (live traceback, 2026-12-06).
+        # Report False so the caller can answer honestly instead.
+        log.warning("pause failed in chat %s: %s", chat_id, e)
+        return False
     queues.state(chat_id).paused = True
     return True
 
@@ -166,7 +174,12 @@ async def pause(chat_id: int) -> bool:
 async def resume(chat_id: int) -> bool:
     if _call is None:
         return False
-    await _call.resume(chat_id)
+    try:
+        await _call.resume(chat_id)
+    except Exception as e:
+        # Same stale-card case as pause(): not in a call anymore.
+        log.warning("resume failed in chat %s: %s", chat_id, e)
+        return False
     queues.state(chat_id).paused = False
     return True
 

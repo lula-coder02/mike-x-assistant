@@ -650,10 +650,20 @@ def register(bot):
         if query.message and query.message.chat.id != chat_id:
             chat_id = query.message.chat.id
         if action == "pause":
-            await call.pause(chat_id)
+            if not await call.pause(chat_id):
+                # Stale card: the call is over, clear the dead queue
+                # state and say so instead of claiming it paused.
+                await call.stop(chat_id)
+                await query.answer(fx("nothing is playing right now."),
+                                   show_alert=True)
+                return
             text = fx("ᴘᴀᴜsᴇᴅ.")
         elif action == "resume":
-            await call.resume(chat_id)
+            if not await call.resume(chat_id):
+                await call.stop(chat_id)
+                await query.answer(fx("nothing is playing right now."),
+                                   show_alert=True)
+                return
             text = fx("ʀᴇsᴜᴍᴇᴅ.")
         elif action == "stop":
             await call.stop(chat_id)
